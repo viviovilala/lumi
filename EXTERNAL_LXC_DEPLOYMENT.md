@@ -14,17 +14,17 @@ any LXC.** Nothing in this project was deployed, and no host was contacted. Gate
 |---|---|
 | **Source** | `https://github.com/viviovilala/lumi` |
 | **Branch** | `release/lumi-v1.0-rc3` |
-| **Commit** | `2cfefc344a26f17a06b23184cf47714a2d308993` |
-| **Files** | 244 |
+| **Commit** | `a4f1dcf3ca16d48c85a9a596eeb337e2e3732a9a` |
+| **Files** | 246 |
 | **App version** | `1.0.0-rc2` (RC3 changed packaging, scripts and docs only) |
 | **Image tag** | `hau-video-studio:1.0-rc2` — pinned in `compose.yaml`, intentionally not `rc3` |
 | **Alternative** | `Hau_AI_Video_Studio_v1.0-RC3.zip`, SHA-256 `3c16dea5f97011a8a5bc565899d8c17dd3dcf83e740ec1913baabf676c44c2d4` |
 
 Two ways to get the code: **A6 (git clone, recommended)** or **A6-alt (ZIP)**.
-The ZIP and the commit differ by exactly one file — `.gitignore` — which the
-release branch extends to exclude `node_modules/`, `_baseline/`, `*.log`,
-`logs/`, `.DS_Store`, `Thumbs.db`, `*.sqlite3*`. Everything else is
-byte-identical.
+The ZIP is the exact verified artifact. The git branch adds `.gitattributes`
+(line-ending pinning), `EXTERNAL_LXC_DEPLOYMENT.md` and a hardened `.gitignore`
+(excluding `node_modules/`, `_baseline/`, `*.log`, `logs/`, `.DS_Store`,
+`Thumbs.db`, `*.sqlite3*`). Every other file is byte-identical to the ZIP.
 
 **Placeholders:** only `LXC_IP` and `SSH_USER`. Replace them; nothing else is a
 placeholder.
@@ -141,7 +141,7 @@ cd /opt/hau-ai-video-studio
 
 # D1 — exact commit
 git rev-parse HEAD
-# expect: 2cfefc344a26f17a06b23184cf47714a2d308993
+# expect: a4f1dcf3ca16d48c85a9a596eeb337e2e3732a9a
 
 # D2 — branch name
 git rev-parse --abbrev-ref HEAD
@@ -527,6 +527,8 @@ For a git install:
 ```bash
 cd /opt/hau-ai-video-studio
 git log --oneline -5
+# roll back to the previous RC3 commit (the verified archive content, before
+# the .gitattributes / runbook commit a4f1dcf):
 git checkout 2cfefc344a26f17a06b23184cf47714a2d308993
 bash scripts/deploy.sh
 ```
