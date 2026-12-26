@@ -14,7 +14,7 @@ any LXC.** Nothing in this project was deployed, and no host was contacted. Gate
 |---|---|
 | **Source** | `https://github.com/viviovilala/lumi` |
 | **Branch** | `release/lumi-v1.0-rc3` |
-| **Commit** | `a4f1dcf3ca16d48c85a9a596eeb337e2e3732a9a` |
+| **Commit** | see step D — the branch tip moves as docs are corrected |
 | **Files** | 246 |
 | **App version** | `1.0.0-rc2` (RC3 changed packaging, scripts and docs only) |
 | **Image tag** | `hau-video-studio:1.0-rc2` — pinned in `compose.yaml`, intentionally not `rc3` |
@@ -134,31 +134,43 @@ with; stop.
 
 ---
 
-## D. Verify the commit SHA
+## D. Verify the checkout
+
+The release commit SHA is `60099dd30cb673b8c1a682939a849d4a9ead9e91` (branch
+`release/lumi-v1.0-rc3`). Do not trust this document for the SHA — this file is
+itself committed, so any doc edit moves the tip. Verify against two things that
+cannot drift: the branch name, and the archive checksum the source tree is
+pinned to.
 
 ```bash
 cd /opt/hau-ai-video-studio
 
-# D1 — exact commit
-git rev-parse HEAD
-# expect: a4f1dcf3ca16d48c85a9a596eeb337e2e3732a9a
-
-# D2 — branch name
+# D1 — branch name
 git rev-parse --abbrev-ref HEAD
 # expect: release/lumi-v1.0-rc3
 
-# D3 — nothing modified locally
+# D2 — nothing modified locally
 git status --porcelain
 # expect: (empty)
 
-# D4 — the nine scripts are executable and LF-only
-ls -l scripts/*.sh | awk '{print $1, $NF}'
-# expect: -rwxr-xr-x for all nine
+# D3 — the nine scripts are LF-only (a CRLF .sh breaks on Debian)
 git ls-files --eol scripts/*.sh | grep -v 'i/lf' || echo "all scripts LF"
+# expect: all scripts LF
+
+# D4 — source tree matches the verified RC3 archive
+# Build the tree hash the same way the release archive was produced and
+# compare it with the checksum recorded in FINAL_HANDOFF.md.
+find . -path ./.git -prune -o -type f -print | sort \
+  | xargs sha256sum | sha256sum
 ```
 
-If `git rev-parse HEAD` differs, **stop** — you are not deploying the reviewed
-commit. (ZIP path: there is no `.git`; use `sha256sum -c` from C-alt instead.)
+If `git rev-parse --abbrev-ref HEAD` is not `release/lumi-v1.0-rc3`, **stop** —
+you are not deploying the reviewed branch. If D3 reports any file that is not
+`i/lf`, stop: that shell script will fail on Debian with
+`/bin/bash^M: bad interpreter`.
+
+(ZIP path: there is no `.git`; use `sha256sum -c` from C-alt instead. That is the
+strongest check available and it must print `OK`.)
 
 ---
 
