@@ -1,0 +1,195 @@
+{
+  "name": "Hau - approved output delivery",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ad52b20b-2543-4da3-b7c2-03d76bb6fe57",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.STUDIO_API_URL || 'http://api:8000' }}/api/v1/jobs?status=succeeded&limit=20",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.STUDIO_API_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "58792d1f-c768-4936-ae0c-afd00dfa1477",
+      "name": "Get Succeeded Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return ($json.jobs || []).map((job) => ({ json: job }));"
+      },
+      "id": "fcd658ca-8b78-440e-a5b3-7f68e39deec2",
+      "name": "Split Jobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.STUDIO_API_URL || 'http://api:8000' }}={{ '/api/v1/jobs/' + $json.id + '/artifact/qc' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.STUDIO_API_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "37a69b33-96e3-423e-b0d4-e2d52583e49e",
+      "name": "Read QC Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.passed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "7941e83a-e7c9-4968-9b7a-a74f123712cf",
+      "name": "Require Passed QC",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        860,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const job = $('Split Jobs').item.json;\nreturn [{ json: { job_id: job.id, video_path: '/api/v1/jobs/' + job.id + '/artifact/video?download=true', passed: true, review: 'Human review is still required before publication.' } }];"
+      },
+      "id": "69c5b7f2-e1c8-40fd-94e8-197c4d55a212",
+      "name": "Delivery Manifest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Succeeded Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Succeeded Jobs": {
+      "main": [
+        [
+          {
+            "node": "Split Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Jobs": {
+      "main": [
+        [
+          {
+            "node": "Read QC Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read QC Report": {
+      "main": [
+        [
+          {
+            "node": "Require Passed QC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require Passed QC": {
+      "main": [
+        [
+          {
+            "node": "Delivery Manifest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "pinData": {},
+  "meta": {
+    "description": "Only surfaces jobs that passed QC. Does NOT publish anywhere; publication remains a manual, authorized step.",
+    "hauStudio": {
+      "version": "1.0.0-rc1"
+    }
+  }
+}

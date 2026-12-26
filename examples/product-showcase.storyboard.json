@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "The Atlas mechanical keyboard",
+    "objective": "Demo storyboard: an original structural scaffold, not research or a factual claim.",
+    "audience": "Beginners",
+    "hook": "Everything worth knowing about The Atlas mechanical keyboard, in one pass.",
+    "tone": "neutral",
+    "language": "en"
+  },
+  "scenes": [
+    {
+      "heading": "The Atlas mechanical keyboard",
+      "body": "Shown the way you would use it.",
+      "narration": "Shown here the way you would actually use it.",
+      "seconds": 6,
+      "visual": "Centred hero frame",
+      "camera": "slow push in",
+      "on_screen_text": "The Atlas mechanical keyboard",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Centred hero frame",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "Built for daily use",
+      "body": "Every detail earns its place.",
+      "narration": "Every detail here exists because it gets used every day.",
+      "seconds": 6,
+      "visual": "Detail crop with soft light",
+      "camera": "slow push in",
+      "on_screen_text": "Built for daily use",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Detail crop with soft light",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "The details that matter",
+      "body": "The parts you touch were designed.",
+      "narration": "Look closely: the parts you touch are the parts that were designed.",
+      "seconds": 6,
+      "visual": "Macro frame with rim light",
+      "camera": "slow push in",
+      "on_screen_text": "The details that matter",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Macro frame with rim light",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    }
+  ],
+  "sources": [],
+  "generator": "demo",
+  "model": ""
+}

@@ -1,0 +1,41 @@
+{
+  "job_id": "dd040525-b74e-4457-b6f9-34ae67bf5e7f",
+  "attempt": 1,
+  "title": "Where the time goes",
+  "mode": "demo",
+  "classification": "AI-assisted motion graphics",
+  "native_generative_video": false,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9",
+    "label": "1080p"
+  },
+  "duration_seconds": 18.048,
+  "scene_count": 3,
+  "voice": "none",
+  "voice_engine": null,
+  "theme": "ocean",
+  "template": "dataviz",
+  "template_label": "Data visualisation",
+  "transition": "fade",
+  "caption_mode": "burn",
+  "storyboard": {
+    "id": "dd040525-b74e-4457-b6f9-34ae67bf5e7f",
+    "version": 1,
+    "source": "generated"
+  },
+  "assets": [],
+  "sources": [],
+  "artifacts": [
+    "video.mp4",
+    "plan.json",
+    "qc.json",
+    "captions.srt",
+    "captions.vtt",
+    "captions.ass"
+  ],
+  "created": 1798237038.9524624,
+  "elapsed_seconds": 8.0,
+  "render_seconds": 8.0
+}

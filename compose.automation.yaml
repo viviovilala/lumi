@@ -1,0 +1,54 @@
+# Optional automation layer: a localhost-only n8n instance that drives the
+# studio through its authenticated API.
+#
+#   cp .env.example .env      # set STUDIO_API_TOKEN and N8N_ENCRYPTION_KEY
+#   docker compose -f compose.yaml -f compose.automation.yaml up -d
+#   docker compose -f compose.yaml -f compose.automation.yaml logs -f n8n
+#
+# Both n8n secrets are REQUIRED here, so the base profile never has to carry
+# them. N8N_ENCRYPTION_KEY must be a long random string and must be preserved
+# across restarts, otherwise stored credentials become unreadable.
+#
+# Workflows read the studio token from the n8n process environment; no secret
+# is embedded in the workflow JSON (see docs/SECURITY_REVIEW.md).
+
+name: hau-ai-video-studio
+
+services:
+  n8n:
+    # Pinned to a reviewed release. For strict reproducibility override with a
+    # digest: N8N_IMAGE=docker.n8n.io/n8nio/n8n@sha256:<digest>
+    image: ${N8N_IMAGE:-docker.n8n.io/n8nio/n8n:3.8.2}
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set N8N_ENCRYPTION_KEY in .env}
+      GENERIC_TIMEZONE: Asia/Jakarta
+      TZ: Asia/Jakarta
+      N8N_HOST: localhost
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      # Local HTTP behind an SSH tunnel: secure-only cookies would break the editor.
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      STUDIO_API_URL: http://api:8000
+      STUDIO_API_TOKEN: ${STUDIO_API_TOKEN:?Set STUDIO_API_TOKEN in .env}
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  n8n_data:

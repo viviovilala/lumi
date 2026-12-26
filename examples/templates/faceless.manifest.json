@@ -1,0 +1,41 @@
+{
+  "job_id": "247ec9e3-87e9-4713-9b91-2ec733e72325",
+  "attempt": 1,
+  "title": "Three habits that save time",
+  "mode": "demo",
+  "classification": "AI-assisted motion graphics",
+  "native_generative_video": false,
+  "resolution": {
+    "width": 720,
+    "height": 1280,
+    "aspect": "9:16",
+    "label": "720p"
+  },
+  "duration_seconds": 18.042,
+  "scene_count": 3,
+  "voice": "none",
+  "voice_engine": null,
+  "theme": "ember",
+  "template": "faceless",
+  "template_label": "Faceless short video",
+  "transition": "cut",
+  "caption_mode": "burn",
+  "storyboard": {
+    "id": "247ec9e3-87e9-4713-9b91-2ec733e72325",
+    "version": 1,
+    "source": "generated"
+  },
+  "assets": [],
+  "sources": [],
+  "artifacts": [
+    "video.mp4",
+    "plan.json",
+    "qc.json",
+    "captions.srt",
+    "captions.vtt",
+    "captions.ass"
+  ],
+  "created": 1798237016.750453,
+  "elapsed_seconds": 4.46,
+  "render_seconds": 4.46
+}

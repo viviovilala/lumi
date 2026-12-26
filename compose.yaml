@@ -1,0 +1,59 @@
+# Hau AI Video Studio — CPU-first local deployment
+#
+# Every published port is bound to 127.0.0.1 only. Reach the studio from a
+# workstation through an SSH tunnel:
+#   ssh -N -L 8080:127.0.0.1:8080 USER@LXC_IP
+#
+# This file is the base profile: API + one render worker. It needs only
+# STUDIO_API_TOKEN. Automation (n8n) is layered on top with
+# compose.automation.yaml.
+
+name: hau-ai-video-studio
+
+x-studio-common: &studio-common
+  image: hau-video-studio:1.0-rc2
+  build:
+    context: .
+    dockerfile: Dockerfile
+  env_file: .env
+  environment:
+    STUDIO_DATA: /data
+  volumes:
+    - studio_data:/data
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  pids_limit: 256
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  api:
+    <<: *studio-common
+    command: ["uvicorn", "studio.api:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+    ports:
+      - "127.0.0.1:${STUDIO_PORT:-8080}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  worker:
+    <<: *studio-common
+    command: ["python", "-m", "studio.worker"]
+    depends_on:
+      api:
+        condition: service_healthy
+    cpus: 2
+    mem_limit: 2g
+    stop_grace_period: 30s
+
+volumes:
+  studio_data:

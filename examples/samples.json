@@ -1,0 +1,504 @@
+{
+  "generated": "2026-12-25T22:16:22Z",
+  "image": "hau-video-studio:1.0-rc2",
+  "total_wall_seconds": 83.13,
+  "ffmpeg": "ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "samples": [
+    {
+      "name": "educational-id",
+      "status": "succeeded",
+      "error": null,
+      "wall_seconds": 8.18,
+      "request": {
+        "topic": "Cara kerja mesin pencari dalam satu menit",
+        "language": "id",
+        "scenes": 3,
+        "aspect": "9:16",
+        "resolution": "720p",
+        "voice": "auto",
+        "template": "explainer",
+        "captions": "burn",
+        "asset_ids": []
+      },
+      "note": "Indonesian narration with burned subtitles, educational explainer.",
+      "template_label": "Educational explainer",
+      "video": {
+        "path": "educational-id.mp4",
+        "width": 720,
+        "height": 1280,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "avg_frame_rate": "24/1",
+        "audio_codec": "aac",
+        "audio_sample_rate": "48000",
+        "audio_channels": 1,
+        "duration_seconds": 19.05,
+        "size_bytes": 452076,
+        "bitrate": 189848,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "qc_passed": true,
+      "qc_checks": {
+        "has_video": true,
+        "has_audio": true,
+        "h264": true,
+        "aac": true,
+        "dimensions": true,
+        "duration": true,
+        "fps": true,
+        "pix_fmt": true,
+        "non_empty": true,
+        "av_sync": true,
+        "black_frames": true,
+        "loudness": true
+      },
+      "qc_checks_total": 12,
+      "qc_checks_failed": [],
+      "loudness_lufs": -17.3,
+      "voice_engine": "espeak",
+      "subtitle_cues": 4,
+      "subtitle_report": {
+        "cues": 4,
+        "unreadable": [],
+        "longest_chars": 69,
+        "max_chars_per_second": 13.14,
+        "passed": true,
+        "note": "Scene-level cue timing derived from measured narration length; no word-level forced alignment."
+      },
+      "audio": {
+        "mean_volume_db": -18.4,
+        "max_volume_db": -1.2,
+        "silence_events": 3
+      },
+      "assets": [],
+      "frames": [
+        "frames/educational-id/frame-01.png",
+        "frames/educational-id/frame-02.png",
+        "frames/educational-id/frame-03.png",
+        "frames/educational-id/frame-04.png",
+        "frames/educational-id/frame-05.png"
+      ]
+    },
+    {
+      "name": "educational-en",
+      "status": "succeeded",
+      "error": null,
+      "wall_seconds": 12.93,
+      "request": {
+        "topic": "How a search engine decides what you see",
+        "language": "en",
+        "scenes": 3,
+        "aspect": "16:9",
+        "resolution": "1080p",
+        "voice": "auto",
+        "template": "explainer",
+        "captions": "both",
+        "asset_ids": []
+      },
+      "note": "English narration, subtitle sidecars plus burned captions.",
+      "template_label": "Educational explainer",
+      "video": {
+        "path": "educational-en.mp4",
+        "width": 1920,
+        "height": 1080,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "avg_frame_rate": "24/1",
+        "audio_codec": "aac",
+        "audio_sample_rate": "48000",
+        "audio_channels": 1,
+        "duration_seconds": 18.048,
+        "size_bytes": 590208,
+        "bitrate": 261617,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "qc_passed": true,
+      "qc_checks": {
+        "has_video": true,
+        "has_audio": true,
+        "h264": true,
+        "aac": true,
+        "dimensions": true,
+        "duration": true,
+        "fps": true,
+        "pix_fmt": true,
+        "non_empty": true,
+        "av_sync": true,
+        "black_frames": true,
+        "loudness": true
+      },
+      "qc_checks_total": 12,
+      "qc_checks_failed": [],
+      "loudness_lufs": -17.0,
+      "voice_engine": "espeak",
+      "subtitle_cues": 4,
+      "subtitle_report": {
+        "cues": 4,
+        "unreadable": [],
+        "longest_chars": 72,
+        "max_chars_per_second": 14.34,
+        "passed": true,
+        "note": "Scene-level cue timing derived from measured narration length; no word-level forced alignment."
+      },
+      "audio": {
+        "mean_volume_db": -18.9,
+        "max_volume_db": -1.0,
+        "silence_events": 3
+      },
+      "assets": [],
+      "frames": [
+        "frames/educational-en/frame-01.png",
+        "frames/educational-en/frame-02.png",
+        "frames/educational-en/frame-03.png",
+        "frames/educational-en/frame-04.png",
+        "frames/educational-en/frame-05.png"
+      ]
+    },
+    {
+      "name": "faceless-short",
+      "status": "succeeded",
+      "error": null,
+      "wall_seconds": 6.09,
+      "request": {
+        "topic": "Three habits that quietly save an hour a day",
+        "language": "en",
+        "scenes": 3,
+        "aspect": "9:16",
+        "resolution": "720p",
+        "voice": "auto",
+        "template": "faceless",
+        "captions": "burn",
+        "asset_ids": []
+      },
+      "note": "Vertical short-form pacing, hard cuts, bold type.",
+      "template_label": "Faceless short video",
+      "video": {
+        "path": "faceless-short.mp4",
+        "width": 720,
+        "height": 1280,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "avg_frame_rate": "24/1",
+        "audio_codec": "aac",
+        "audio_sample_rate": "48000",
+        "audio_channels": 1,
+        "duration_seconds": 18.042,
+        "size_bytes": 249320,
+        "bitrate": 110550,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "qc_passed": true,
+      "qc_checks": {
+        "has_video": true,
+        "has_audio": true,
+        "h264": true,
+        "aac": true,
+        "dimensions": true,
+        "duration": true,
+        "fps": true,
+        "pix_fmt": true,
+        "non_empty": true,
+        "av_sync": true,
+        "black_frames": true,
+        "loudness": true
+      },
+      "qc_checks_total": 12,
+      "qc_checks_failed": [],
+      "loudness_lufs": -16.9,
+      "voice_engine": "espeak",
+      "subtitle_cues": 3,
+      "subtitle_report": {
+        "cues": 3,
+        "unreadable": [],
+        "longest_chars": 44,
+        "max_chars_per_second": 7.33,
+        "passed": true,
+        "note": "Scene-level cue timing derived from measured narration length; no word-level forced alignment."
+      },
+      "audio": {
+        "mean_volume_db": -21.1,
+        "max_volume_db": -0.0,
+        "silence_events": 3
+      },
+      "assets": [],
+      "frames": [
+        "frames/faceless-short/frame-01.png",
+        "frames/faceless-short/frame-02.png",
+        "frames/faceless-short/frame-03.png",
+        "frames/faceless-short/frame-04.png",
+        "frames/faceless-short/frame-05.png"
+      ]
+    },
+    {
+      "name": "product-showcase",
+      "status": "succeeded",
+      "error": null,
+      "wall_seconds": 8.46,
+      "request": {
+        "topic": "The Atlas mechanical keyboard",
+        "language": "en",
+        "scenes": 3,
+        "aspect": "9:16",
+        "resolution": "720p",
+        "voice": "auto",
+        "template": "showcase",
+        "captions": "burn",
+        "asset_ids": [
+          "c21faafc-f8c6-42ba-a0b0-d13e8720cb47",
+          "d580ab42-4a28-4707-9d18-dc671b5b81f7",
+          "d2d8a2a5-cf06-4db5-bf42-d4fdbd25148f"
+        ]
+      },
+      "note": "Uploaded stills composed with lower thirds and Ken Burns motion.",
+      "template_label": "Product showcase",
+      "video": {
+        "path": "product-showcase.mp4",
+        "width": 720,
+        "height": 1280,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "avg_frame_rate": "24/1",
+        "audio_codec": "aac",
+        "audio_sample_rate": "48000",
+        "audio_channels": 1,
+        "duration_seconds": 18.048,
+        "size_bytes": 439045,
+        "bitrate": 194612,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "qc_passed": true,
+      "qc_checks": {
+        "has_video": true,
+        "has_audio": true,
+        "h264": true,
+        "aac": true,
+        "dimensions": true,
+        "duration": true,
+        "fps": true,
+        "pix_fmt": true,
+        "non_empty": true,
+        "av_sync": true,
+        "black_frames": true,
+        "loudness": true
+      },
+      "qc_checks_total": 12,
+      "qc_checks_failed": [],
+      "loudness_lufs": -17.2,
+      "voice_engine": "espeak",
+      "subtitle_cues": 3,
+      "subtitle_report": {
+        "cues": 3,
+        "unreadable": [],
+        "longest_chars": 67,
+        "max_chars_per_second": 11.17,
+        "passed": true,
+        "note": "Scene-level cue timing derived from measured narration length; no word-level forced alignment."
+      },
+      "audio": {
+        "mean_volume_db": -20.0,
+        "max_volume_db": -0.9,
+        "silence_events": 3
+      },
+      "assets": [
+        {
+          "asset_id": "c21faafc-f8c6-42ba-a0b0-d13e8720cb47",
+          "license": "original:procedural artwork by this project",
+          "kind": "image"
+        },
+        {
+          "asset_id": "d580ab42-4a28-4707-9d18-dc671b5b81f7",
+          "license": "original:procedural artwork by this project",
+          "kind": "image"
+        },
+        {
+          "asset_id": "d2d8a2a5-cf06-4db5-bf42-d4fdbd25148f",
+          "license": "original:procedural artwork by this project",
+          "kind": "image"
+        }
+      ],
+      "frames": [
+        "frames/product-showcase/frame-01.png",
+        "frames/product-showcase/frame-02.png",
+        "frames/product-showcase/frame-03.png",
+        "frames/product-showcase/frame-04.png",
+        "frames/product-showcase/frame-05.png"
+      ]
+    },
+    {
+      "name": "motion-graphics",
+      "status": "succeeded",
+      "error": null,
+      "wall_seconds": 10.14,
+      "request": {
+        "topic": "Where a working week actually goes",
+        "language": "en",
+        "scenes": 3,
+        "aspect": "16:9",
+        "resolution": "1080p",
+        "voice": "auto",
+        "template": "dataviz",
+        "captions": "both",
+        "asset_ids": []
+      },
+      "note": "Animated bar charts drawn from storyboard data points.",
+      "template_label": "Data visualisation",
+      "video": {
+        "path": "motion-graphics.mp4",
+        "width": 1920,
+        "height": 1080,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "avg_frame_rate": "24/1",
+        "audio_codec": "aac",
+        "audio_sample_rate": "48000",
+        "audio_channels": 1,
+        "duration_seconds": 18.048,
+        "size_bytes": 327974,
+        "bitrate": 145378,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "qc_passed": true,
+      "qc_checks": {
+        "has_video": true,
+        "has_audio": true,
+        "h264": true,
+        "aac": true,
+        "dimensions": true,
+        "duration": true,
+        "fps": true,
+        "pix_fmt": true,
+        "non_empty": true,
+        "av_sync": true,
+        "black_frames": true,
+        "loudness": true
+      },
+      "qc_checks_total": 12,
+      "qc_checks_failed": [],
+      "loudness_lufs": -17.1,
+      "voice_engine": "espeak",
+      "subtitle_cues": 3,
+      "subtitle_report": {
+        "cues": 3,
+        "unreadable": [],
+        "longest_chars": 58,
+        "max_chars_per_second": 9.67,
+        "passed": true,
+        "note": "Scene-level cue timing derived from measured narration length; no word-level forced alignment."
+      },
+      "audio": {
+        "mean_volume_db": -20.4,
+        "max_volume_db": 0.0,
+        "silence_events": 3
+      },
+      "assets": [],
+      "frames": [
+        "frames/motion-graphics/frame-01.png",
+        "frames/motion-graphics/frame-02.png",
+        "frames/motion-graphics/frame-03.png",
+        "frames/motion-graphics/frame-04.png",
+        "frames/motion-graphics/frame-05.png"
+      ]
+    },
+    {
+      "name": "landscape-1080p",
+      "status": "succeeded",
+      "error": null,
+      "wall_seconds": 23.27,
+      "request": {
+        "topic": "A quiet morning in the city",
+        "language": "en",
+        "scenes": 3,
+        "aspect": "16:9",
+        "resolution": "1080p",
+        "voice": "auto",
+        "template": "cinematic",
+        "captions": "both",
+        "asset_ids": [
+          "44689df1-f540-42bd-8cb7-403cb582e92c",
+          "bec4fb63-2c62-48e5-aca9-1495c6ead23c",
+          "acbba88a-b5a1-436d-bb1c-5182750b2c04"
+        ]
+      },
+      "note": "2.39:1 letterbox, film grain, intro and outro title cards.",
+      "template_label": "Cinematic presentation",
+      "video": {
+        "path": "landscape-1080p.mp4",
+        "width": 1920,
+        "height": 1080,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "avg_frame_rate": "24/1",
+        "audio_codec": "aac",
+        "audio_sample_rate": "48000",
+        "audio_channels": 1,
+        "duration_seconds": 22.869,
+        "size_bytes": 1901752,
+        "bitrate": 665268,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "qc_passed": true,
+      "qc_checks": {
+        "has_video": true,
+        "has_audio": true,
+        "h264": true,
+        "aac": true,
+        "dimensions": true,
+        "duration": true,
+        "fps": true,
+        "pix_fmt": true,
+        "non_empty": true,
+        "av_sync": true,
+        "black_frames": true,
+        "loudness": true
+      },
+      "qc_checks_total": 12,
+      "qc_checks_failed": [],
+      "loudness_lufs": -17.6,
+      "voice_engine": "espeak",
+      "subtitle_cues": 3,
+      "subtitle_report": {
+        "cues": 3,
+        "unreadable": [],
+        "longest_chars": 59,
+        "max_chars_per_second": 9.83,
+        "passed": true,
+        "note": "Scene-level cue timing derived from measured narration length; no word-level forced alignment."
+      },
+      "audio": {
+        "mean_volume_db": -21.6,
+        "max_volume_db": -1.1,
+        "silence_events": 4
+      },
+      "assets": [
+        {
+          "asset_id": "44689df1-f540-42bd-8cb7-403cb582e92c",
+          "license": "original:procedural artwork by this project",
+          "kind": "image"
+        },
+        {
+          "asset_id": "bec4fb63-2c62-48e5-aca9-1495c6ead23c",
+          "license": "original:procedural artwork by this project",
+          "kind": "image"
+        },
+        {
+          "asset_id": "acbba88a-b5a1-436d-bb1c-5182750b2c04",
+          "license": "original:procedural artwork by this project",
+          "kind": "image"
+        }
+      ],
+      "frames": [
+        "frames/landscape-1080p/frame-01.png",
+        "frames/landscape-1080p/frame-02.png",
+        "frames/landscape-1080p/frame-03.png",
+        "frames/landscape-1080p/frame-04.png",
+        "frames/landscape-1080p/frame-05.png"
+      ]
+    }
+  ]
+}

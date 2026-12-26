@@ -1,0 +1,41 @@
+{
+  "job_id": "4d34d419-c0eb-4f1b-9d35-c1f63c25f065",
+  "attempt": 1,
+  "title": "Cara kerja mesin pencari dalam satu menit",
+  "mode": "demo",
+  "classification": "AI-assisted motion graphics",
+  "native_generative_video": false,
+  "resolution": {
+    "width": 720,
+    "height": 1280,
+    "aspect": "9:16",
+    "label": "720p"
+  },
+  "duration_seconds": 19.05,
+  "scene_count": 3,
+  "voice": "auto",
+  "voice_engine": "espeak",
+  "theme": "ocean",
+  "template": "explainer",
+  "template_label": "Educational explainer",
+  "transition": "crossfade",
+  "caption_mode": "burn",
+  "storyboard": {
+    "id": "4d34d419-c0eb-4f1b-9d35-c1f63c25f065",
+    "version": 1,
+    "source": "generated"
+  },
+  "assets": [],
+  "sources": [],
+  "artifacts": [
+    "video.mp4",
+    "plan.json",
+    "qc.json",
+    "captions.srt",
+    "captions.vtt",
+    "captions.ass"
+  ],
+  "created": 1798236908.444566,
+  "elapsed_seconds": 8.13,
+  "render_seconds": 8.13
+}

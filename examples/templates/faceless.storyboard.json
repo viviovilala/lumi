@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Three habits that save time",
+    "objective": "Demo storyboard: an original structural scaffold, not research or a factual claim.",
+    "audience": "Beginners",
+    "hook": "Everything worth knowing about Three habits that save time, in one pass.",
+    "tone": "neutral",
+    "language": "en"
+  },
+  "scenes": [
+    {
+      "heading": "Three things about it",
+      "body": "Most people learn these too late.",
+      "narration": "Three things most people learn too late.",
+      "seconds": 6,
+      "visual": "Bold type filling the frame",
+      "camera": "slow push in",
+      "on_screen_text": "Three things about it",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Bold type filling the frame",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "The first one",
+      "body": "Start smaller than feels right.",
+      "narration": "First: start smaller than feels comfortable.",
+      "seconds": 6,
+      "visual": "High-contrast caption card",
+      "camera": "slow push in",
+      "on_screen_text": "The first one",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "High-contrast caption card",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "The second one",
+      "body": "Keep what you can repeat.",
+      "narration": "Second: keep the version you can repeat.",
+      "seconds": 6,
+      "visual": "Rapid type reveal",
+      "camera": "slow push in",
+      "on_screen_text": "The second one",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Rapid type reveal",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    }
+  ],
+  "sources": [],
+  "generator": "demo",
+  "model": ""
+}

@@ -1,0 +1,27 @@
+.env
+.env.*
+!.env.example
+data/
+.venv*/
+__pycache__/
+*.pyc
+*.pyo
+
+# Rendered output and E2E screenshots are build artifacts, not source.
+*.mp4
+!examples/**/*.mp4
+docs/e2e/
+
+*.zip
+*.sha256
+
+# Added for the public repository: runtime state and local artifacts.
+node_modules/
+_baseline/
+*.log
+logs/
+.DS_Store
+Thumbs.db
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

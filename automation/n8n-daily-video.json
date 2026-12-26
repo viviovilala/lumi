@@ -1,0 +1,84 @@
+{
+  "name": "Hau - daily video queue",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "f9c38c6c-42be-42d5-8dd0-b446272c02e5",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDIO_API_URL || 'http://api:8000' }}/api/v1/jobs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.STUDIO_API_TOKEN }}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ 'hau-daily-' + $now.toISODate() }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ topic: 'Tips produktivitas - ' + $now.toISODate(), mode: 'demo', language: 'id', scenes: 3, voice: 'none' }) }}"
+      },
+      "id": "65cbdc7d-e0fc-43f4-b42f-9c4d9960b215",
+      "name": "Queue Studio Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        280,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Queue Studio Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "pinData": {},
+  "meta": {
+    "description": "Daily 09:00 Asia/Jakarta. A per-date idempotency key prevents duplicate jobs. Inactive by default.",
+    "hauStudio": {
+      "version": "1.0.0-rc1"
+    }
+  }
+}

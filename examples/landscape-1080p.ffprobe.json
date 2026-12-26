@@ -1,0 +1,16 @@
+{
+  "path": "landscape-1080p.mp4",
+  "width": 1920,
+  "height": 1080,
+  "video_codec": "h264",
+  "pix_fmt": "yuv420p",
+  "profile": "High",
+  "avg_frame_rate": "24/1",
+  "audio_codec": "aac",
+  "audio_sample_rate": "48000",
+  "audio_channels": 1,
+  "duration_seconds": 22.869,
+  "size_bytes": 1901752,
+  "bitrate": 665268,
+  "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+}

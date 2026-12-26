@@ -1,0 +1,74 @@
+{
+  "name": "Hau - manual video",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "08fc9c20-834a-4eef-b9d8-e3a01a318b47",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDIO_API_URL || 'http://api:8000' }}/api/v1/jobs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.STUDIO_API_TOKEN }}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ 'hau-manual-' + $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ topic: 'Manual run ' + $now.toISO(), mode: 'demo', language: 'id', scenes: 3, voice: 'none', aspect: '9:16', resolution: '720p' }) }}"
+      },
+      "id": "fcd4fab2-017c-4f1b-a8b9-55370d8db221",
+      "name": "Queue Studio Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        280,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Queue Studio Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "pinData": {},
+  "meta": {
+    "description": "Manual trigger. Queues one demo video through the authenticated API. Never publishes.",
+    "hauStudio": {
+      "version": "1.0.0-rc1"
+    }
+  }
+}

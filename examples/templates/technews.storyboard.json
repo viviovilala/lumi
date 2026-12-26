@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Open source AI models this week",
+    "objective": "Demo storyboard: an original structural scaffold, not research or a factual claim.",
+    "audience": "Beginners",
+    "hook": "Everything worth knowing about Open source AI models this week, in one pass.",
+    "tone": "neutral",
+    "language": "en"
+  },
+  "scenes": [
+    {
+      "heading": "Open source AI models this week",
+      "body": "Here is what changed.",
+      "narration": "Top story. Here is what changed and why it matters.",
+      "seconds": 6,
+      "visual": "Kicker bar with headline",
+      "camera": "slow push in",
+      "on_screen_text": "Open source AI models this week",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Kicker bar with headline",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "What changed",
+      "body": "Day to day, not marketing.",
+      "narration": "The change is in how it works day to day, not in the marketing.",
+      "seconds": 6,
+      "visual": "Split frame, before and after",
+      "camera": "slow push in",
+      "on_screen_text": "What changed",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Split frame, before and after",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "Who it affects",
+      "body": "Builders, and everyone relying on them.",
+      "narration": "It affects the people who build with it, and the people who rely on them.",
+      "seconds": 6,
+      "visual": "Ticker strip with labels",
+      "camera": "slow push in",
+      "on_screen_text": "Who it affects",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Ticker strip with labels",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    }
+  ],
+  "sources": [],
+  "generator": "demo",
+  "model": ""
+}

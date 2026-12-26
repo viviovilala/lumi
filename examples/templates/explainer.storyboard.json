@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Belajar SQL dari nol",
+    "objective": "Storyboard demo: kerangka struktur orisinal, bukan riset atau klaim faktual.",
+    "audience": "Pemula",
+    "hook": "Semua yang perlu kamu tahu tentang Belajar SQL dari nol, sekali jalan.",
+    "tone": "neutral",
+    "language": "id"
+  },
+  "scenes": [
+    {
+      "heading": "Belajar SQL dari nol",
+      "body": "Versi singkat, bahasa sederhana.",
+      "narration": "Belajar SQL dari nol. Ini versi singkatnya, dalam bahasa yang sederhana.",
+      "seconds": 6,
+      "visual": "Teks besar di tengah, latar tenang",
+      "camera": "slow push in",
+      "on_screen_text": "Belajar SQL dari nol",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Teks besar di tengah, latar tenang",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "Cara kerjanya",
+      "body": "Langkah demi langkah, tanpa jargon.",
+      "narration": "Beginilah cara kerjanya, langkah demi langkah, tanpa jargon.",
+      "seconds": 6,
+      "visual": "Langkah bernomor bertumpuk",
+      "camera": "slow push in",
+      "on_screen_text": "Cara kerjanya",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Langkah bernomor bertumpuk",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "Kenapa penting",
+      "body": "Mengubah cara kamu menangani hal rutin.",
+      "narration": "Ini penting karena mengubah cara kamu menangani hal yang sudah rutin.",
+      "seconds": 6,
+      "visual": "Sorotan pada satu kata kunci",
+      "camera": "slow push in",
+      "on_screen_text": "Kenapa penting",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Sorotan pada satu kata kunci",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    }
+  ],
+  "sources": [],
+  "generator": "demo",
+  "model": ""
+}

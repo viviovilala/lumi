@@ -1,0 +1,18 @@
+1
+00:00:00,000 --> 00:00:02,860
+How a search engine decides what you see.
+
+2
+00:00:02,860 --> 00:00:06,000
+This is the short version,
+in plain language.
+
+3
+00:00:06,000 --> 00:00:12,000
+Here is how it works, step
+by step, without the jargon.
+
+4
+00:00:12,000 --> 00:00:18,000
+This matters because it changes how
+you handle the thing you already do.

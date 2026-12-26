@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "The history of the printing press",
+    "objective": "Demo storyboard: an original structural scaffold, not research or a factual claim.",
+    "audience": "Beginners",
+    "hook": "Everything worth knowing about The history of the printing press, in one pass.",
+    "tone": "neutral",
+    "language": "en"
+  },
+  "scenes": [
+    {
+      "heading": "The history of the printing press",
+      "body": "A short film, told in stills.",
+      "narration": "The history of the printing press. A short film told with still images and narration.",
+      "seconds": 6,
+      "visual": "Wide establishing frame",
+      "camera": "slow push in",
+      "on_screen_text": "The history of the printing press",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Wide establishing frame",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "The context",
+      "body": "Everything looked settled.",
+      "narration": "Before anything changed, the situation looked settled and ordinary.",
+      "seconds": 6,
+      "visual": "Slow drift across a wide frame",
+      "camera": "slow push in",
+      "on_screen_text": "The context",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Slow drift across a wide frame",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "The turning point",
+      "body": "Then something shifted.",
+      "narration": "Then something shifted, and the ordinary became worth watching.",
+      "seconds": 6,
+      "visual": "Close detail, low light",
+      "camera": "slow push in",
+      "on_screen_text": "The turning point",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Close detail, low light",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    }
+  ],
+  "sources": [],
+  "generator": "demo",
+  "model": ""
+}

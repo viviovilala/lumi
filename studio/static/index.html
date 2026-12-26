@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Hau AI Video Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238ee7b0'/><text x='16' y='23' font-family='system-ui' font-size='19' font-weight='800' text-anchor='middle' fill='%230b1220'>H</text></svg>">
+</head>
+<body>
+
+<div id="login" class="login">
+  <form class="login-card" id="login-form">
+    <div class="brand">
+      <span class="mark">H</span>
+      <div>
+        <strong>Hau AI Video Studio</strong>
+        <small>Self-hosted · CPU-first</small>
+      </div>
+    </div>
+    <h1>Open the studio</h1>
+    <p class="muted">Paste the <code>STUDIO_API_TOKEN</code> from your private <code>.env</code>. It stays in this browser tab's memory only.</p>
+    <label for="token">Studio access token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="At least 24 characters" required>
+    <button type="submit" class="primary" id="login-btn">Connect</button>
+    <p class="error" id="login-error" role="alert"></p>
+    <p class="hint">No token is written to disk, local storage or logs.</p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="mark">H</span>
+      <div>
+        <strong>Hau Studio</strong>
+        <small>v1.0 RC</small>
+      </div>
+    </div>
+    <nav id="nav">
+      <button class="nav-item" data-view="dashboard"><span class="ico">▤</span>Dashboard</button>
+      <button class="nav-item" data-view="new"><span class="ico">＋</span>New project</button>
+      <button class="nav-item" data-view="storyboards"><span class="ico">✎</span>Storyboards</button>
+      <button class="nav-item" data-view="assets"><span class="ico">▦</span>Asset library</button>
+      <button class="nav-item" data-view="queue"><span class="ico">≡</span>Render queue</button>
+      <button class="nav-item" data-view="automation"><span class="ico">⚙</span>Automation</button>
+      <button class="nav-item" data-view="providers"><span class="ico">◈</span>Providers</button>
+      <button class="nav-item" data-view="health"><span class="ico">◉</span>System health</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="conn-state" class="pill">Disconnected</div>
+      <button id="disconnect" class="ghost small">Disconnect</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menu" class="ghost icon-btn" aria-label="Toggle navigation">☰</button>
+      <div>
+        <h2 id="view-title">Dashboard</h2>
+        <p id="view-sub" class="muted"></p>
+      </div>
+      <div class="topbar-actions">
+        <span id="queue-badge" class="pill muted-pill">0 active</span>
+        <button id="refresh-view" class="ghost">Refresh</button>
+      </div>
+    </header>
+
+    <div id="notice" class="notice" hidden role="status"></div>
+
+    <!-- Dashboard -->
+    <section class="view" id="view-dashboard" hidden>
+      <div class="grid stat-grid" id="stats"></div>
+      <div class="split">
+        <div class="card">
+          <div class="card-head"><h3>Recent projects</h3><button class="ghost small" data-goto="queue">View queue</button></div>
+          <div id="dash-recent" class="list"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Production capability</h3></div>
+          <div id="dash-capability" class="capability"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New project -->
+    <section class="view" id="view-new" hidden>
+      <form id="new-form" class="split form-split">
+        <div class="card">
+          <div class="card-head"><h3>Brief</h3></div>
+          <label for="topic">Topic or prompt</label>
+          <textarea id="topic" required minlength="3" maxlength="500" rows="4" placeholder="e.g. How to start a daily reading habit"></textarea>
+          <div class="fields">
+            <div><label for="language">Language</label><select id="language"><option value="id">Indonesian</option><option value="en">English</option></select></div>
+            <div><label for="tone">Tone</label><select id="tone"></select></div>
+            <div><label for="scenes">Scenes</label><select id="scenes"></select></div>
+            <div><label for="audience">Audience (optional)</label><input id="audience" maxlength="200" placeholder="e.g. university students"></div>
+          </div>
+          <label for="objective">Objective (optional)</label>
+          <input id="objective" maxlength="300" placeholder="What should the viewer do after watching?">
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Production</h3></div>
+          <label for="template">Template</label>
+          <select id="template"></select>
+          <p class="hint" id="template-hint"></p>
+          <div class="fields">
+            <div><label for="mode">Storyboard source</label><select id="mode"><option value="demo">Demo (offline, no AI)</option><option value="harouter">AI via HAROUTER</option></select></div>
+            <div><label for="model">Model</label><select id="model"></select></div>
+            <div><label for="aspect">Aspect ratio</label><select id="aspect"><option value="9:16">9:16 portrait</option><option value="16:9">16:9 landscape</option><option value="1:1">1:1 square</option></select></div>
+            <div><label for="resolution">Resolution</label><select id="resolution"><option value="720p">720p</option><option value="1080p">1080p</option></select></div>
+            <div><label for="theme">Theme</label><select id="theme"></select></div>
+            <div><label for="transition">Transition</label><select id="transition"></select></div>
+            <div><label for="voice">Voice-over</label><select id="voice"></select></div>
+            <div><label for="captions">Captions</label><select id="captions"></select></div>
+          </div>
+          <div class="inline wrap voice-preview-row">
+            <button type="button" class="ghost small" id="voice-preview-btn">Preview voice</button>
+            <audio id="voice-preview-audio" controls hidden></audio>
+            <span id="voice-preview-note" class="hint"></span>
+          </div>
+          <label for="assets">Attach assets (optional)</label>
+          <select id="assets" multiple size="4" class="multi"></select>
+          <p class="hint" id="mode-hint">Demo mode writes deterministic illustrative copy and never calls a paid API.</p>
+          <button type="submit" class="primary" id="create-btn">Generate video</button>
+          <button type="button" class="ghost" id="storyboard-first">Generate storyboard first</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Storyboards -->
+    <section class="view" id="view-storyboards" hidden>
+      <div class="split sb-split">
+        <div class="card">
+          <div class="card-head"><h3>Storyboards</h3></div>
+          <div id="sb-list" class="list"></div>
+        </div>
+        <div class="card" id="sb-editor">
+          <div class="card-head"><h3 id="sb-title">Select a storyboard</h3><span id="sb-version" class="pill muted-pill" hidden></span></div>
+          <div id="sb-body"><p class="muted">Generate or pick a storyboard to edit it scene by scene.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assets -->
+    <section class="view" id="view-assets" hidden>
+      <div class="card">
+        <div class="card-head"><h3>Upload media</h3><span id="asset-usage" class="muted"></span></div>
+        <div class="fields">
+          <div><label for="asset-file">File (image, video or audio)</label><input id="asset-file" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,audio/*"></div>
+          <div><label for="asset-license">Licence / rights</label><input id="asset-license" placeholder="e.g. CC0, own work, licensed" maxlength="200"></div>
+          <div><label for="asset-attr">Attribution (optional)</label><input id="asset-attr" maxlength="200"></div>
+          <div><label for="asset-url">Licence URL (optional)</label><input id="asset-url" maxlength="400" placeholder="https://..."></div>
+        </div>
+        <p class="hint">Every asset needs a rights declaration. Files are validated by content, renamed to a UUID, and never served from a client-supplied path.</p>
+        <button id="upload-btn" class="primary">Upload asset</button>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Library</h3><button class="ghost small" id="reload-assets">Reload</button></div>
+        <div id="asset-grid" class="asset-grid"></div>
+      </div>
+    </section>
+
+    <!-- Queue -->
+    <section class="view" id="view-queue" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h3>Render queue</h3>
+          <div class="inline">
+            <select id="queue-filter"><option value="">All statuses</option><option value="queued">Queued</option><option value="running">Running</option><option value="succeeded">Succeeded</option><option value="failed">Failed</option><option value="cancelled">Cancelled</option></select>
+            <button class="ghost small" id="reload-queue">Reload</button>
+          </div>
+        </div>
+        <div id="queue-table" class="queue-table"></div>
+      </div>
+      <div class="split">
+        <div class="card">
+          <div class="card-head"><h3>Preview</h3><span id="preview-status" class="pill muted-pill">Select a job</span></div>
+          <div class="preview-frame">
+            <video id="preview" controls playsinline hidden></video>
+            <div id="preview-empty" class="empty"><div class="play">▶</div><p>Rendered video appears here.</p></div>
+          </div>
+          <div class="inline wrap" id="preview-actions" hidden>
+            <button id="dl-video">Download MP4</button>
+            <a id="dl-srt" class="btn ghost" download>SRT</a>
+            <a id="dl-vtt" class="btn ghost" download>VTT</a>
+            <button id="show-qc" class="ghost">QC report</button>
+            <button id="show-plan" class="ghost">Storyboard JSON</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Job detail</h3></div>
+          <div id="job-detail"><p class="muted">Nothing selected.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Automation -->
+    <section class="view" id="view-automation" hidden>
+      <div class="card">
+        <div class="card-head"><h3>n8n workflows</h3></div>
+        <p class="muted" id="automation-note"></p>
+        <div id="workflow-list" class="list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>MCP server</h3></div>
+        <p class="muted">Point any MCP client at <code>automation/mcp_server.py</code> over stdio with <code>STUDIO_URL</code> and <code>STUDIO_API_TOKEN</code> set. Tools: <code>create_project</code>, <code>generate_storyboard</code>, <code>get_storyboard</code>, <code>update_scene</code>, <code>approve_storyboard</code>, <code>enqueue_render</code>, <code>get_job_status</code>, <code>list_projects</code>, <code>inspect_quality_report</code>, <code>retry_failed_job</code>, <code>cancel_job</code>, <code>list_assets</code>, <code>system_health</code>, <code>get_capabilities</code>.</p>
+        <pre class="code">python -m venv .venv-mcp
+.venv-mcp/bin/pip install -r requirements-mcp.txt
+STUDIO_URL=http://127.0.0.1:8080 STUDIO_API_TOKEN=... python automation/mcp_server.py</pre>
+      </div>
+    </section>
+
+    <!-- Providers -->
+    <section class="view" id="view-providers" hidden>
+      <div class="card">
+        <div class="card-head"><h3>Model capability registry</h3><button class="ghost small" id="discover-models">Discover via /models</button></div>
+        <p class="muted">Capabilities are recorded as verified only after a real probe. No model on this provider has demonstrated native video, image or audio generation, so those columns stay <strong>no</strong>.</p>
+        <div id="model-table" class="model-table"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Voice engines</h3></div>
+        <div id="voice-table" class="model-table"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Native generative video <span id="native-state" class="pill muted-pill">BLOCKED</span></h3></div>
+        <p class="muted" id="native-note"></p>
+        <div id="native-providers" class="model-table"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Provider usage</h3></div>
+        <div id="usage-block"></div>
+      </div>
+    </section>
+
+    <!-- Health -->
+    <section class="view" id="view-health" hidden>
+      <div id="health-grid" class="grid stat-grid"></div>
+      <div class="split">
+        <div class="card"><div class="card-head"><h3>Pipeline stages</h3></div><div id="pipeline-block"></div></div>
+        <div class="card"><div class="card-head"><h3>Storage &amp; maintenance</h3></div><div id="maintenance-block"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="detail-dialog" class="dialog">
+  <form method="dialog" class="dialog-body">
+    <div class="card-head"><h3 id="dialog-title">Detail</h3><button class="ghost small" value="close">Close</button></div>
+    <pre id="dialog-content" class="code"></pre>
+  </form>
+</dialog>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

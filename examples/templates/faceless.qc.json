@@ -1,0 +1,63 @@
+{
+  "width": 720,
+  "height": 1280,
+  "duration": 18.042,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 24.0,
+  "voice": "none",
+  "scene_count": 3,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "bitrate": 51423,
+  "file_bytes": 115972,
+  "audio_duration": 18.021,
+  "av_drift_seconds": 0.021,
+  "subtitle_cues": 3,
+  "black_frame_ratio": 0.0,
+  "loudness_lufs": null,
+  "checks": {
+    "has_video": true,
+    "has_audio": true,
+    "h264": true,
+    "aac": true,
+    "dimensions": true,
+    "duration": true,
+    "fps": true,
+    "pix_fmt": true,
+    "non_empty": true,
+    "av_sync": true,
+    "black_frames": true
+  },
+  "warnings": [],
+  "passed": true,
+  "voice_engine": null,
+  "storyboard": {
+    "id": "247ec9e3-87e9-4713-9b91-2ec733e72325",
+    "version": 1,
+    "source": "generated",
+    "generator": "demo",
+    "model": ""
+  },
+  "subtitles": {
+    "cues": 3,
+    "unreadable": [],
+    "longest_chars": 44,
+    "max_chars_per_second": 7.33,
+    "passed": true,
+    "note": "Scene-level cue timing derived from measured narration length; no word-level forced alignment."
+  },
+  "captions_mode": "burn",
+  "transition": "cut",
+  "template": {
+    "key": "faceless",
+    "label": "Faceless short video",
+    "note": "Pacing optimised for 9:16 social feeds."
+  },
+  "intro_card": false,
+  "outro_card": false,
+  "letterbox": false,
+  "mode": "demo",
+  "classification": "AI-assisted motion graphics",
+  "native_generative_video": false
+}

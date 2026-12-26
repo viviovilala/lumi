@@ -1,0 +1,253 @@
+{
+  "generated": "2026-12-25T22:17:44Z",
+  "image": "hau-video-studio:1.0-rc2",
+  "ffmpeg": "ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "provenance": "Original procedural artwork drawn with Pillow by scripts/render_templates.py. No stock media, copyrighted music or pretrained weights are used. Narration is synthetic speech from the local engine.",
+  "templates": [
+    {
+      "template": "explainer",
+      "status": "succeeded",
+      "wall_seconds": 5.76,
+      "video": {
+        "width": 720,
+        "height": 1280,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "fps": "24/1",
+        "audio_codec": "aac",
+        "duration": 18.048,
+        "bytes": 170807
+      },
+      "qc_passed": true,
+      "qc_checks": 11,
+      "qc_all_true": true,
+      "loudness": null,
+      "subtitle_cues": 4,
+      "template_report": {
+        "key": "explainer",
+        "label": "Educational explainer",
+        "note": "Built for teaching a single idea per scene."
+      },
+      "letterbox": false,
+      "intro_card": false,
+      "outro_card": false,
+      "frames": [
+        "frames/explainer/frame-1.png",
+        "frames/explainer/frame-2.png",
+        "frames/explainer/frame-3.png",
+        "frames/explainer/frame-4.png"
+      ],
+      "mp4": "explainer.mp4"
+    },
+    {
+      "template": "documentary",
+      "status": "succeeded",
+      "wall_seconds": 18.28,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "fps": "24/1",
+        "audio_codec": "aac",
+        "duration": 18.048,
+        "bytes": 1540067
+      },
+      "qc_passed": true,
+      "qc_checks": 11,
+      "qc_all_true": true,
+      "loudness": null,
+      "subtitle_cues": 4,
+      "template_report": {
+        "key": "documentary",
+        "label": "Documentary storytelling",
+        "note": "Suited to narration over licensed stills or footage."
+      },
+      "letterbox": true,
+      "intro_card": false,
+      "outro_card": false,
+      "frames": [
+        "frames/documentary/frame-1.png",
+        "frames/documentary/frame-2.png",
+        "frames/documentary/frame-3.png",
+        "frames/documentary/frame-4.png"
+      ],
+      "mp4": "documentary.mp4"
+    },
+    {
+      "template": "faceless",
+      "status": "succeeded",
+      "wall_seconds": 4.51,
+      "video": {
+        "width": 720,
+        "height": 1280,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "fps": "24/1",
+        "audio_codec": "aac",
+        "duration": 18.042,
+        "bytes": 115972
+      },
+      "qc_passed": true,
+      "qc_checks": 11,
+      "qc_all_true": true,
+      "loudness": null,
+      "subtitle_cues": 3,
+      "template_report": {
+        "key": "faceless",
+        "label": "Faceless short video",
+        "note": "Pacing optimised for 9:16 social feeds."
+      },
+      "letterbox": false,
+      "intro_card": false,
+      "outro_card": false,
+      "frames": [
+        "frames/faceless/frame-1.png",
+        "frames/faceless/frame-2.png",
+        "frames/faceless/frame-3.png",
+        "frames/faceless/frame-4.png"
+      ],
+      "mp4": "faceless.mp4"
+    },
+    {
+      "template": "technews",
+      "status": "succeeded",
+      "wall_seconds": 5.7,
+      "video": {
+        "width": 720,
+        "height": 1280,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "fps": "24/1",
+        "audio_codec": "aac",
+        "duration": 18.048,
+        "bytes": 172305
+      },
+      "qc_passed": true,
+      "qc_checks": 11,
+      "qc_all_true": true,
+      "loudness": null,
+      "subtitle_cues": 4,
+      "template_report": {
+        "key": "technews",
+        "label": "Technology news",
+        "note": "Ticker-style framing for short news items."
+      },
+      "letterbox": false,
+      "intro_card": false,
+      "outro_card": false,
+      "frames": [
+        "frames/technews/frame-1.png",
+        "frames/technews/frame-2.png",
+        "frames/technews/frame-3.png",
+        "frames/technews/frame-4.png"
+      ],
+      "mp4": "technews.mp4"
+    },
+    {
+      "template": "showcase",
+      "status": "succeeded",
+      "wall_seconds": 5.64,
+      "video": {
+        "width": 720,
+        "height": 1280,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "fps": "24/1",
+        "audio_codec": "aac",
+        "duration": 18.048,
+        "bytes": 223690
+      },
+      "qc_passed": true,
+      "qc_checks": 11,
+      "qc_all_true": true,
+      "loudness": null,
+      "subtitle_cues": 3,
+      "template_report": {
+        "key": "showcase",
+        "label": "Product showcase",
+        "note": "Designed around a single uploaded product still or clip."
+      },
+      "letterbox": false,
+      "intro_card": false,
+      "outro_card": false,
+      "frames": [
+        "frames/showcase/frame-1.png",
+        "frames/showcase/frame-2.png",
+        "frames/showcase/frame-3.png",
+        "frames/showcase/frame-4.png"
+      ],
+      "mp4": "showcase.mp4"
+    },
+    {
+      "template": "dataviz",
+      "status": "succeeded",
+      "wall_seconds": 8.05,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "fps": "24/1",
+        "audio_codec": "aac",
+        "duration": 18.048,
+        "bytes": 185793
+      },
+      "qc_passed": true,
+      "qc_checks": 11,
+      "qc_all_true": true,
+      "loudness": null,
+      "subtitle_cues": 3,
+      "template_report": {
+        "key": "dataviz",
+        "label": "Data visualisation",
+        "note": "Bars animate from zero; values come from the storyboard data field."
+      },
+      "letterbox": false,
+      "intro_card": false,
+      "outro_card": false,
+      "frames": [
+        "frames/dataviz/frame-1.png",
+        "frames/dataviz/frame-2.png",
+        "frames/dataviz/frame-3.png",
+        "frames/dataviz/frame-4.png"
+      ],
+      "mp4": "dataviz.mp4"
+    },
+    {
+      "template": "cinematic",
+      "status": "succeeded",
+      "wall_seconds": 21.48,
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "fps": "24/1",
+        "audio_codec": "aac",
+        "duration": 22.869,
+        "bytes": 2153249
+      },
+      "qc_passed": true,
+      "qc_checks": 11,
+      "qc_all_true": true,
+      "loudness": null,
+      "subtitle_cues": 3,
+      "template_report": {
+        "key": "cinematic",
+        "label": "Cinematic presentation",
+        "note": "Opening and closing cards are generated, not stock footage."
+      },
+      "letterbox": true,
+      "intro_card": true,
+      "outro_card": true,
+      "frames": [
+        "frames/cinematic/frame-1.png",
+        "frames/cinematic/frame-2.png",
+        "frames/cinematic/frame-3.png",
+        "frames/cinematic/frame-4.png"
+      ],
+      "mp4": "cinematic.mp4"
+    }
+  ]
+}

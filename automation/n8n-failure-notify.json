@@ -1,0 +1,115 @@
+{
+  "name": "Hau - failure notification",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "182f5eef-5809-4fe2-9dea-1cd62778bd6a",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.STUDIO_API_URL || 'http://api:8000' }}/api/v1/jobs?status=failed&limit=20",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.STUDIO_API_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "cade4532-60ed-4329-b39b-d86d38460f10",
+      "name": "Get Failed Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return ($json.jobs || []).map((job) => ({ json: { job_id: job.id, topic: job.request && job.request.topic, code: job.error_code, error: job.error, attempt: job.attempt } }));"
+      },
+      "id": "59a0ce99-fe89-4b36-bc00-ddd891b79d8d",
+      "name": "Split Failures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $items();\nif (!items.length) return [];\nreturn [{ json: { title: 'Hau studio failures', count: items.length, failures: items.map((item) => item.json) } }];"
+      },
+      "id": "08289cbd-5c69-4a50-9b99-c8e99d17efb9",
+      "name": "Build Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Failed Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Failed Jobs": {
+      "main": [
+        [
+          {
+            "node": "Split Failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Failures": {
+      "main": [
+        [
+          {
+            "node": "Build Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "pinData": {},
+  "meta": {
+    "description": "Builds an alert payload for failed jobs. Attach your own notification channel; no credentials are bundled.",
+    "hauStudio": {
+      "version": "1.0.0-rc1"
+    }
+  }
+}

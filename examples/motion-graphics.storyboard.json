@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "Where a working week actually goes",
+    "objective": "Demo storyboard: an original structural scaffold, not research or a factual claim.",
+    "audience": "Beginners",
+    "hook": "Everything worth knowing about Where a working week actually goes, in one pass.",
+    "tone": "neutral",
+    "language": "en"
+  },
+  "scenes": [
+    {
+      "heading": "Where the time goes",
+      "body": "Illustrative split, not measured data.",
+      "narration": "An illustrative split, not measured data.",
+      "seconds": 6,
+      "visual": "Animated horizontal bars",
+      "camera": "slow push in",
+      "on_screen_text": "Where the time goes",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Animated horizontal bars",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": [
+        {
+          "label": "Preparation",
+          "value": 20.0
+        },
+        {
+          "label": "Main work",
+          "value": 45.0
+        },
+        {
+          "label": "Review",
+          "value": 35.0
+        }
+      ]
+    },
+    {
+      "heading": "The largest slice",
+      "body": "Illustrative split, not measured data.",
+      "narration": "The largest slice is the one people usually underestimate.",
+      "seconds": 6,
+      "visual": "Bars animating from zero",
+      "camera": "slow push in",
+      "on_screen_text": "The largest slice",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Bars animating from zero",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": [
+        {
+          "label": "Preparation",
+          "value": 20.0
+        },
+        {
+          "label": "Main work",
+          "value": 45.0
+        },
+        {
+          "label": "Review",
+          "value": 35.0
+        }
+      ]
+    },
+    {
+      "heading": "The smallest slice",
+      "body": "Illustrative split, not measured data.",
+      "narration": "The smallest slice is the one that is easiest to ignore.",
+      "seconds": 6,
+      "visual": "Bars with value labels",
+      "camera": "slow push in",
+      "on_screen_text": "The smallest slice",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Bars with value labels",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": [
+        {
+          "label": "Preparation",
+          "value": 20.0
+        },
+        {
+          "label": "Main work",
+          "value": 45.0
+        },
+        {
+          "label": "Review",
+          "value": 35.0
+        }
+      ]
+    }
+  ],
+  "sources": [],
+  "generator": "demo",
+  "model": ""
+}

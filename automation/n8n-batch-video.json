@@ -1,0 +1,98 @@
+{
+  "name": "Hau - batch video queue",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "aae4f73e-f799-4a8b-8608-d2db6bc62f8b",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const topics = $json.topics || ['Cara fokus belajar', 'Menata meja kerja', 'Kebiasaan membaca'];\nreturn topics.map((topic, index) => ({ json: { topic, index } }));"
+      },
+      "id": "2bd7236e-f610-4b9b-a6be-9da5eaf092d9",
+      "name": "Topics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDIO_API_URL || 'http://api:8000' }}/api/v1/jobs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.STUDIO_API_TOKEN }}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ 'hau-batch-' + $now.toISODate() + '-' + $json.index }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ topic: $json.topic, mode: 'demo', language: 'id', scenes: 3, voice: 'none' }) }}"
+      },
+      "id": "1511adef-dc33-4810-bbcd-236a6fbf84cb",
+      "name": "Queue Each Topic",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Topics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topics": {
+      "main": [
+        [
+          {
+            "node": "Queue Each Topic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "pinData": {},
+  "meta": {
+    "description": "Queues a list of topics with distinct idempotency keys. Respects the studio queue limit.",
+    "hauStudio": {
+      "version": "1.0.0-rc1"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "job_id": "efcbd945-a2c0-4b91-a0d2-aac411892bae",
+  "attempt": 1,
+  "title": "A quiet morning in the city",
+  "mode": "demo",
+  "classification": "AI-assisted motion graphics",
+  "native_generative_video": false,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9",
+    "label": "1080p"
+  },
+  "duration_seconds": 22.869,
+  "scene_count": 3,
+  "voice": "auto",
+  "voice_engine": "espeak",
+  "theme": "graphite",
+  "template": "cinematic",
+  "template_label": "Cinematic presentation",
+  "transition": "fade",
+  "caption_mode": "both",
+  "storyboard": {
+    "id": "efcbd945-a2c0-4b91-a0d2-aac411892bae",
+    "version": 1,
+    "source": "generated"
+  },
+  "assets": [
+    {
+      "asset_id": "44689df1-f540-42bd-8cb7-403cb582e92c",
+      "license": "original:procedural artwork by this project",
+      "kind": "image"
+    },
+    {
+      "asset_id": "bec4fb63-2c62-48e5-aca9-1495c6ead23c",
+      "license": "original:procedural artwork by this project",
+      "kind": "image"
+    },
+    {
+      "asset_id": "acbba88a-b5a1-436d-bb1c-5182750b2c04",
+      "license": "original:procedural artwork by this project",
+      "kind": "image"
+    }
+  ],
+  "sources": [],
+  "artifacts": [
+    "video.mp4",
+    "plan.json",
+    "qc.json",
+    "captions.srt",
+    "captions.vtt",
+    "captions.ass"
+  ],
+  "created": 1798236978.7711117,
+  "elapsed_seconds": 23.21,
+  "render_seconds": 23.21
+}

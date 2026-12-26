@@ -1,0 +1,41 @@
+{
+  "job_id": "1966d775-b323-486c-893f-4c36819f15b5",
+  "attempt": 1,
+  "title": "A quiet morning in the city",
+  "mode": "demo",
+  "classification": "AI-assisted motion graphics",
+  "native_generative_video": false,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9",
+    "label": "1080p"
+  },
+  "duration_seconds": 22.869,
+  "scene_count": 3,
+  "voice": "none",
+  "voice_engine": null,
+  "theme": "graphite",
+  "template": "cinematic",
+  "template_label": "Cinematic presentation",
+  "transition": "fade",
+  "caption_mode": "burn",
+  "storyboard": {
+    "id": "1966d775-b323-486c-893f-4c36819f15b5",
+    "version": 1,
+    "source": "generated"
+  },
+  "assets": [],
+  "sources": [],
+  "artifacts": [
+    "video.mp4",
+    "plan.json",
+    "qc.json",
+    "captions.srt",
+    "captions.vtt",
+    "captions.ass"
+  ],
+  "created": 1798237061.7200174,
+  "elapsed_seconds": 21.41,
+  "render_seconds": 21.41
+}

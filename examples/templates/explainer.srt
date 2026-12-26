@@ -1,0 +1,18 @@
+1
+00:00:00,000 --> 00:00:01,775
+Belajar SQL dari nol.
+
+2
+00:00:01,775 --> 00:00:06,000
+Ini versi singkatnya, dalam
+bahasa yang sederhana.
+
+3
+00:00:06,000 --> 00:00:12,000
+Beginilah cara kerjanya, langkah
+demi langkah, tanpa jargon.
+
+4
+00:00:12,000 --> 00:00:18,000
+Ini penting karena mengubah cara
+kamu menangani hal yang sudah rutin.

@@ -1,0 +1,41 @@
+{
+  "job_id": "492dbf61-a9b8-4fc2-8aa9-5ae85c36a3d4",
+  "attempt": 1,
+  "title": "How a search engine decides what you see",
+  "mode": "demo",
+  "classification": "AI-assisted motion graphics",
+  "native_generative_video": false,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9",
+    "label": "1080p"
+  },
+  "duration_seconds": 18.048,
+  "scene_count": 3,
+  "voice": "auto",
+  "voice_engine": "espeak",
+  "theme": "ocean",
+  "template": "explainer",
+  "template_label": "Educational explainer",
+  "transition": "crossfade",
+  "caption_mode": "both",
+  "storyboard": {
+    "id": "492dbf61-a9b8-4fc2-8aa9-5ae85c36a3d4",
+    "version": 1,
+    "source": "generated"
+  },
+  "assets": [],
+  "sources": [],
+  "artifacts": [
+    "video.mp4",
+    "plan.json",
+    "qc.json",
+    "captions.srt",
+    "captions.vtt",
+    "captions.ass"
+  ],
+  "created": 1798236923.048196,
+  "elapsed_seconds": 12.79,
+  "render_seconds": 12.79
+}

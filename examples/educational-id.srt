@@ -1,0 +1,18 @@
+1
+00:00:00,000 --> 00:00:03,196
+Cara kerja mesin pencari dalam satu menit.
+
+2
+00:00:03,196 --> 00:00:07,000
+Ini versi singkatnya, dalam
+bahasa yang sederhana.
+
+3
+00:00:07,000 --> 00:00:13,000
+Beginilah cara kerjanya, langkah
+demi langkah, tanpa jargon.
+
+4
+00:00:13,000 --> 00:00:19,000
+Ini penting karena mengubah cara
+kamu menangani hal yang sudah rutin.

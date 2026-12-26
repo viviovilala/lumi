@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "How a search engine decides what you see",
+    "objective": "Demo storyboard: an original structural scaffold, not research or a factual claim.",
+    "audience": "Beginners",
+    "hook": "Everything worth knowing about How a search engine decides what you see, in one pass.",
+    "tone": "neutral",
+    "language": "en"
+  },
+  "scenes": [
+    {
+      "heading": "How a search engine decides what you see",
+      "body": "The short version, in plain language.",
+      "narration": "How a search engine decides what you see. This is the short version, in plain language.",
+      "seconds": 6,
+      "visual": "Large centred type on a calm field",
+      "camera": "slow push in",
+      "on_screen_text": "How a search engine decides what you see",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Large centred type on a calm field",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "How it works",
+      "body": "Step by step, no jargon.",
+      "narration": "Here is how it works, step by step, without the jargon.",
+      "seconds": 6,
+      "visual": "Numbered steps stacked vertically",
+      "camera": "slow push in",
+      "on_screen_text": "How it works",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Numbered steps stacked vertically",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "Why it matters",
+      "body": "It changes what you already do.",
+      "narration": "This matters because it changes how you handle the thing you already do.",
+      "seconds": 6,
+      "visual": "One keyword highlighted",
+      "camera": "slow push in",
+      "on_screen_text": "Why it matters",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "One keyword highlighted",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    }
+  ],
+  "sources": [],
+  "generator": "demo",
+  "model": ""
+}

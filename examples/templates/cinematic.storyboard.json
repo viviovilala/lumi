@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "A quiet morning in the city",
+    "objective": "Demo storyboard: an original structural scaffold, not research or a factual claim.",
+    "audience": "Beginners",
+    "hook": "Everything worth knowing about A quiet morning in the city, in one pass.",
+    "tone": "neutral",
+    "language": "en"
+  },
+  "scenes": [
+    {
+      "heading": "A quiet morning in the city",
+      "body": "A quiet opening, before anything happens.",
+      "narration": "A quiet opening, before anything happens.",
+      "seconds": 6,
+      "visual": "Slow push into a wide frame",
+      "camera": "slow push in",
+      "on_screen_text": "A quiet morning in the city",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Slow push into a wide frame",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "The first light",
+      "body": "Then the frame changes colour.",
+      "narration": "Then the first light arrives, and the frame changes colour.",
+      "seconds": 6,
+      "visual": "Slow drift, warm grade",
+      "camera": "slow push in",
+      "on_screen_text": "The first light",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Slow drift, warm grade",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    },
+    {
+      "heading": "The city wakes",
+      "body": "Small movements fill the frame.",
+      "narration": "The city wakes, and the frame fills with small movements.",
+      "seconds": 6,
+      "visual": "Wide frame, film grain",
+      "camera": "slow push in",
+      "on_screen_text": "The city wakes",
+      "transition": null,
+      "asset": {
+        "kind": "card",
+        "description": "Wide frame, film grain",
+        "asset_id": null,
+        "keywords": []
+      },
+      "sources": [],
+      "data": []
+    }
+  ],
+  "sources": [],
+  "generator": "demo",
+  "model": ""
+}

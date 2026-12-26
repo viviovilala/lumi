@@ -1,0 +1,13 @@
+.env
+data
+.venv
+.venv-mcp
+.git
+.gitignore
+__pycache__
+*.pyc
+tests
+docs
+scripts
+*.zip
+*.sha256
