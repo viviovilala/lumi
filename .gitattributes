@@ -1,0 +1,20 @@
+# Keep the repository byte-exact across platforms.
+# Shell scripts and Python MUST stay LF even when committed from Windows,
+# otherwise a Linux LXC checkout fails with "bad interpreter: /bin/bash^M".
+* text=auto eol=lf
+
+*.sh    text eol=lf
+*.py    text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+Dockerfile text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+
+# Binary assets must never be converted.
+*.mp4   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.zip   binary
+*.woff2 binary
